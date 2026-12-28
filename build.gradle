@@ -1,18 +1,25 @@
-// 当前文件配置 1.21.1 NeoForge ModDevGradle 构建，集成 Iron's Arms 'n Artifice、HPSlib 以及可选软集成 Curios/JEI/EMI。
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
 plugins {
     id 'java-library'
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-version = project.mod_version
-group = project.mod_group_id
+apply plugin: 'org.spongepowered.mixin'
 
 repositories {
     mavenLocal()
-    maven { url = 'https://maven.neoforged.net/releases' }
     maven {
         name = 'JEI'
         url = 'https://maven.blamejared.com'
@@ -20,14 +27,6 @@ repositories {
     maven {
         name = 'TerraformersMC'
         url = 'https://maven.terraformersmc.com/releases'
-    }
-    maven {
-        name = 'Redspace'
-        url = 'https://code.redspace.io/releases'
-    }
-    maven {
-        name = 'Illusive Soulworks'
-        url = 'https://maven.theillusivec4.top/'
     }
     maven {
         name = 'GeckoLib'
@@ -42,105 +41,120 @@ repositories {
             includeGroup 'curse.maven'
         }
     }
+    if (project.hasProperty('selfmcpDev')) {
+        def selfmcpDir = file('E:/模组/自用工具源码+产物/Minecraft Self MCP/Minecraft Self MCP-1.20.1-Forge/build/libs')
+        if (selfmcpDir.isDirectory()) {
+            flatDir {
+                dirs selfmcpDir
+                content {
+                    includeGroup 'local'
+                }
+            }
+        }
+    }
 }
+
+version = project.mod_version
+group = project.mod_group_id
 
 base {
-    archivesName = "${project.mod_id}-${project.minecraft_version}-neoforge"
+    archivesName = "${project.mod_id}-${project.minecraft_version}-forge"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-neoForge {
-    version = project.neo_version
+minecraft {
+    mappings channel: project.mapping_channel, version: project.mapping_version
+    copyIdeResources = true
 
     runs {
         configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.DEBUG
+            workingDirectory project.file(project.findProperty('selfmcpRunDir') ?: 'run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+            mods {
+                "${project.mod_id}" {
+                    source sourceSets.main
+                }
+            }
         }
 
         client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            property 'forge.enabledGameTestNamespaces', project.mod_id
             if (project.hasProperty('selfmcpHidden')) {
-                systemProperty 'selfmcp.window', 'hidden'
+                property 'selfmcp.window', 'hidden'
             }
             if (project.hasProperty('selfmcpWorld')) {
-                systemProperty 'selfmcp.world', project.property('selfmcpWorld').toString()
-            }
-            if (project.hasProperty('selfmcpRunDir')) {
-                gameDirectory = file(project.property('selfmcpRunDir').toString())
+                property 'selfmcp.world', project.property('selfmcpWorld').toString()
             }
         }
 
         server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            if (project.hasProperty('selfmcpRunDir')) {
-                gameDirectory = file(project.property('selfmcpRunDir').toString())
-            }
+            property 'forge.enabledGameTestNamespaces', project.mod_id
+            args '--nogui'
         }
 
         gameTestServer {
-            type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            property 'forge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
-            data()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            args '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
         }
     }
+}
 
-    mods {
-        "${project.mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
+mixin {
+    add sourceSets.main, "${project.mod_id}.refmap.json"
+    config "${project.mod_id}.mixins.json"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
-    // 公共前置库 HPSlib，提供 JEI/EMI 跨版本兼容层、滚动控件与自适应布局。
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation "org.hp.hpslib:hpslib:${hpslib_version}"
+    implementation fg.deobf("curse.maven:irons-arms-n-artifice-1650193:${irons_artifice_cf_file}")
+    implementation fg.deobf("curse.maven:irons-lib-1492763:${irons_lib_cf_file}")
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
 
-    // 目标主模组 Iron's Arms 'n Artifice 及其官方必需前置链。
-    implementation "curse.maven:irons-arms-n-artifice-1650193:${irons_artifice_cf_file}"
-    implementation "curse.maven:irons-lib-1492763:${irons_lib_cf_file}"
-    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
-
-    // 可选软集成：Curios（仅编译与开发运行期加载，不写入 neoforge.mods.toml）。
-    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    // 可选联动仅在编译和开发运行时引入，允许单独排除饰品栏与配方浏览器。
+    compileOnly fg.deobf("curse.maven:curios-309927:${curios_version}")
     if (!project.hasProperty('qaExcludeCurios')) {
-        runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+        runtimeOnly fg.deobf("curse.maven:curios-309927:${curios_version}")
     }
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
 
-    // 可选软集成：JEI（仅编译公开 API，由 HPSlib 统一处理内部滚动条与跨版本适配）。
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-
-    // 可选软集成：EMI（仅编译公开 API，滚动转发 Mixin 由 HPSlib 统一提供）。
-    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
+    compileOnly fg.deobf("dev.emi:emi-forge:${emi_version}:api")
     if (!project.hasProperty('qaExcludeEmi')) {
-        runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
+        runtimeOnly fg.deobf("dev.emi:emi-forge:${emi_version}")
+    }
+    if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('server') }) {
+        runtimeOnly fg.deobf("curse.maven:just-enough-characters-250702:8771525")
+    }
+    runtimeOnly fg.deobf("curse.maven:jade-324717:8479276")
+    if (project.hasProperty('selfmcpDev') && !gradle.startParameter.taskNames.any { it.toLowerCase().contains('server') }) {
+        def selfmcpJar = file('E:/模组/自用工具源码+产物/Minecraft Self MCP/Minecraft Self MCP-1.20.1-Forge/build/libs/self_mcp-1.20.1-forge-0.3.0.jar')
+        if (selfmcpJar.isFile()) {
+            runtimeOnly fg.deobf("local:self_mcp-1.20.1-forge:0.3.0")
+        }
     }
 
-    // 保留模板内置的辅助开发依赖；Just Enough Characters 为客户端专用模组，runServer 时自动排除。
-    if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('server') }) {
-        runtimeOnly "curse.maven:just-enough-characters-250702:8117474"
-    }
-    runtimeOnly "curse.maven:jade-324717:8591319"
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
-tasks.withType(ProcessResources).configureEach {
+tasks.named('processResources', ProcessResources).configure {
     def replaceProperties = [
             minecraft_version           : project.minecraft_version,
             minecraft_version_range     : project.minecraft_version_range,
-            neo_version                 : project.neo_version,
-            neo_version_range           : project.neo_version_range,
+            forge_version               : project.forge_version,
+            forge_version_range         : project.forge_version_range,
             loader_version_range        : project.loader_version_range,
             hpslib_version_range        : project.hpslib_version_range,
             irons_artifice_version_range: project.irons_artifice_version_range,
@@ -152,10 +166,35 @@ tasks.withType(ProcessResources).configureEach {
             mod_description             : project.mod_description
     ]
     inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
 
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
     }
+}
+
+// 注解处理器需要看到所有注入点，关闭增量编译以确保 MixinGradle 生成完整 refmap。
+def refmapName = "${project.mod_id}.refmap.json"
+tasks.named('compileJava', JavaCompile).configure {
+    options.incremental = false
+}
+
+tasks.named('jar', Jar).configure {
+    filesMatching(refmapName) {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+    manifest {
+        attributes([
+                'Specification-Title'    : project.mod_id,
+                'Specification-Vendor'   : project.mod_authors,
+                'Specification-Version'  : '1',
+                'Implementation-Title'   : project.name,
+                'Implementation-Version' : project.jar.archiveVersion,
+                'Implementation-Vendor'  : project.mod_authors,
+                'MixinConfigs'           : "${project.mod_id}.mixins.json"
+        ])
+    }
+    finalizedBy 'reobfJar'
 }
 
 publishing {
@@ -172,7 +211,6 @@ publishing {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 21
     options.encoding = 'UTF-8'
 }
 

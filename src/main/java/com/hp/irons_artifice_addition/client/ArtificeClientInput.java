@@ -3,10 +3,12 @@ package com.hp.irons_artifice_addition.client;
 import com.hp.irons_artifice_addition.IronsArtificeAddition;
 import com.hp.irons_artifice_addition.compat.curios.CuriosCompat;
 import com.hp.irons_artifice_addition.config.ClientConfig;
+import com.hp.irons_artifice_addition.network.AdditionNetwork;
 import com.hp.irons_artifice_addition.network.ServerboundSecondaryActionPacket;
 import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
+import io.redspace.irons_artifice.network.PayloadRegistry;
 import io.redspace.irons_artifice.network.packets.ServerboundReloadGunPacket;
 import io.redspace.ironslib.kinetic_weapon.KineticWeapon;
 import net.minecraft.client.KeyMapping;
@@ -15,7 +17,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 // 客户端输入协调器：负责自定义开火输入判定、空仓自动装填防抖与备用开镜/刺刀按键状态同步。
 public final class ArtificeClientInput {
@@ -139,7 +140,7 @@ public final class ArtificeClientInput {
             );
             return;
         }
-        boolean infiniteAmmo = player.hasInfiniteMaterials();
+        boolean infiniteAmmo = player.getAbilities().instabuild;
         int totalReserveBullets = GunplayManager.countBullets(player);
         int curiosReserveBullets = CuriosCompat.countAmmo(player);
         if (!infiniteAmmo && totalReserveBullets <= 0) {
@@ -165,7 +166,7 @@ public final class ArtificeClientInput {
                 totalReserveBullets,
                 curiosReserveBullets
         );
-        PacketDistributor.sendToServer(ServerboundReloadGunPacket.INSTANCE);
+        PayloadRegistry.sendToServer(ServerboundReloadGunPacket.INSTANCE);
     }
 
     // 处理自定义开火键短按（单刻内按下并松开导致 isDown 漏检）时的空仓自动装填。
@@ -231,8 +232,8 @@ public final class ArtificeClientInput {
                         GunItem.isScoping(player),
                         player.isUsingItem()
                 );
-                if (mc.getConnection() != null && mc.getConnection().hasChannel(ServerboundSecondaryActionPacket.TYPE)) {
-                    PacketDistributor.sendToServer(new ServerboundSecondaryActionPacket(true));
+                if (mc.getConnection() != null && AdditionNetwork.isRemotePresent(mc.getConnection().getConnection())) {
+                    AdditionNetwork.sendToServer(new ServerboundSecondaryActionPacket(true));
                 }
             }
         } else if (wantActive && secondaryActionHeld && !player.isUsingItem()) {
@@ -244,8 +245,8 @@ public final class ArtificeClientInput {
                 player.releaseUsingItem();
             }
             IronsArtificeAddition.LOGGER.debug("[SecondaryAction] Released on client");
-            if (mc.getConnection() != null && mc.getConnection().hasChannel(ServerboundSecondaryActionPacket.TYPE)) {
-                PacketDistributor.sendToServer(new ServerboundSecondaryActionPacket(false));
+            if (mc.getConnection() != null && AdditionNetwork.isRemotePresent(mc.getConnection().getConnection())) {
+                AdditionNetwork.sendToServer(new ServerboundSecondaryActionPacket(false));
             }
         }
     }

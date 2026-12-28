@@ -2,8 +2,8 @@ package com.hp.irons_artifice_addition.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.settings.KeyConflictContext;
 
 // 注册自定义枪械开火键与备用开镜/刺刀冲锋按键，归类于原模组同一按键分组。
 public final class AdditionKeybinds {

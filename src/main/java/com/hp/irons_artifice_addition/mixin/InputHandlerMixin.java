@@ -11,7 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.InputEvent;
+import net.minecraftforge.client.event.InputEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -48,7 +48,7 @@ public abstract class InputHandlerMixin {
                         GunItem.isReloading(mainHand),
                         FireDelayState.isActive(player, mainHand)
                 );
-                // 捕获单刻内快速短按左键，避免 ClientTickEvent.Post 轮询 isDown() 漏检导致空仓不装填。
+                // 捕获单刻内快速短按左键，避免 客户端刻末轮询按键状态 漏检导致空仓不装填。
                 ArtificeClientInput.onEmptyMagazineFireAttempt(player, "attack_input_event");
             }
         }
@@ -58,7 +58,8 @@ public abstract class InputHandlerMixin {
             method = "handleFireInput",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/KeyMapping;isDown()Z"
+                    target = "Lnet/minecraft/client/KeyMapping;isDown()Z",
+                    remap = true
             )
     )
     private static boolean ironsArtificeAddition$redirectFireKey(KeyMapping instance, Minecraft mc, LocalPlayer player) {

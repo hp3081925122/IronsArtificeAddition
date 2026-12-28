@@ -11,34 +11,34 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.CalculatePlayerTurnEvent;
-import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
-import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.client.event.ClientChatReceivedEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.RecipesUpdatedEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
 
-// 客户端事件处理器：负责右键开火拦截、备用瞄准/刺刀按键同步、开镜灵敏度调节、提示音静音及 JEI 数据热刷新。
+// 客户端事件处理器：负责右键开火拦截、备用瞄准/刺刀按键同步、提示音静音及 JEI 数据热刷新。
 public final class AdditionClientEvents {
     private static final ResourceLocation ENCHANTED_BULLET_SOUND =
-            ResourceLocation.fromNamespaceAndPath("irons_artifice", "modifier.enchanted_bullet.proc");
+            new ResourceLocation("irons_artifice", "modifier.enchanted_bullet.proc");
     private static final ResourceLocation NOTE_BLOCK_DIDGERIDOO_SOUND =
-            ResourceLocation.withDefaultNamespace("block.note_block.didgeridoo");
+            new ResourceLocation("minecraft", "block.note_block.didgeridoo");
     private static final ResourceLocation DISPENSER_FAIL_SOUND =
-            ResourceLocation.withDefaultNamespace("block.dispenser.fail");
+            new ResourceLocation("minecraft", "block.dispenser.fail");
     private static final String REFUNDED_AMMO_KEY = "irons_artifice.tooltip.refunded_ammo";
 
     private AdditionClientEvents() {
     }
 
-    public static void register(IEventBus forgeBus) {
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(AdditionKeybinds::registerKeyMappings);
+        IEventBus forgeBus = MinecraftForge.EVENT_BUS;
         forgeBus.addListener(AdditionClientEvents::onInteractionTriggered);
         forgeBus.addListener(AdditionClientEvents::onClientTickPost);
-        forgeBus.addListener(EventPriority.LOW, AdditionClientEvents::onCalculatePlayerTurn);
         forgeBus.addListener(AdditionClientEvents::onPlaySound);
         forgeBus.addListener(AdditionClientEvents::onSystemChat);
         forgeBus.addListener(AdditionClientEvents::onLoggingOut);
@@ -63,25 +63,13 @@ public final class AdditionClientEvents {
         }
     }
 
-    private static void onClientTickPost(ClientTickEvent.Post event) {
+    private static void onClientTickPost(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
         ArtificeClientInput.tickCustomFireEmptyReload(mc);
         ArtificeClientInput.tickSecondaryAction(mc);
-    }
-
-    private static void onCalculatePlayerTurn(CalculatePlayerTurnEvent event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (!mc.options.getCameraType().isFirstPerson()) {
-            return;
-        }
-        LocalPlayer player = mc.player;
-        if (player == null || !GunItem.isScoping(player)) {
-            return;
-        }
-        double multiplier = ClientConfig.SCOPE_SENSITIVITY_MULTIPLIER.get();
-        if (Math.abs(multiplier - 1.0D) > 1.0E-4D) {
-            event.setMouseSensitivity(event.getMouseSensitivity() * multiplier);
-        }
     }
 
     private static void onPlaySound(PlaySoundEvent event) {

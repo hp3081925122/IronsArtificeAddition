@@ -3,7 +3,7 @@ package com.hp.irons_artifice_addition.compat.curios;
 import com.hp.irons_artifice_addition.config.CommonConfig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 // Curios 软集成入口：不直接引用 Curios API 类，确保未安装 Curios 时零类加载依赖。
 public final class CuriosCompat {

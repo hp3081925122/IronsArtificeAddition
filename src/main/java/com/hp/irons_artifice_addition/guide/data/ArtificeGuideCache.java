@@ -53,7 +53,7 @@ public final class ArtificeGuideCache {
     }
 
     public static ItemStack getFirearmCategoryIcon() {
-        return IronsArtificeItems.CLOCKWORK_RIFLE.toStack();
+        return IronsArtificeItems.CLOCKWORK_RIFLE.get().getDefaultInstance();
     }
 
     public static List<ItemStack> getAllCatalystGuns() {
@@ -62,7 +62,7 @@ public final class ArtificeGuideCache {
             guns.add(firearm.gunStack());
         }
         if (guns.isEmpty()) {
-            guns.add(IronsArtificeItems.FLINTLOCK_PISTOL.toStack());
+            guns.add(IronsArtificeItems.FLINTLOCK_PISTOL.get().getDefaultInstance());
         }
         return List.copyOf(guns);
     }

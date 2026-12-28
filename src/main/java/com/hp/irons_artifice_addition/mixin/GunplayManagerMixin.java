@@ -55,7 +55,7 @@ public abstract class GunplayManagerMixin {
                     cir.getReturnValue(),
                     stack.getItem() instanceof GunItem ? GunItem.getMagazine(stack).count() : -1,
                     stack.getItem() instanceof GunItem && GunItem.isReloading(stack),
-                    player.hasInfiniteMaterials(),
+                    player.getAbilities().instabuild,
                     GunplayManager.countBullets(player)
             );
         }

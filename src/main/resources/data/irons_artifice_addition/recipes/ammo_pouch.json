@@ -12,7 +12,7 @@
       "item": "irons_artifice:simple_mechanical_components"
     },
     "G": {
-      "tag": "c:ingots/gold"
+      "tag": "forge:ingots/gold"
     }
   },
   "pattern": [
@@ -22,6 +22,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "irons_artifice_addition:ammo_pouch"
+    "item": "irons_artifice_addition:ammo_pouch"
   }
 }

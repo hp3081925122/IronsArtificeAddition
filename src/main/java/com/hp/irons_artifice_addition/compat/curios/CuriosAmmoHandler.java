@@ -2,7 +2,6 @@ package com.hp.irons_artifice_addition.compat.curios;
 
 import io.redspace.irons_artifice.item.BulletContainerContents;
 import io.redspace.irons_artifice.item.BulletContainerItem;
-import io.redspace.irons_artifice.registry.DataComponentRegistry;
 import io.redspace.irons_artifice.utils.IronsArtificeTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -19,19 +18,15 @@ final class CuriosAmmoHandler {
     }
 
     static int countAmmo(Player player) {
-        Optional<ICuriosItemHandler> opt = CuriosApi.getCuriosInventory(player);
+        Optional<ICuriosItemHandler> opt = CuriosApi.getCuriosInventory(player).resolve();
         if (opt.isEmpty()) {
             return 0;
         }
         ICuriosItemHandler handler = opt.get();
         int total = 0;
-        for (var entry : handler.getCurios().entrySet()) {
-            String slotId = entry.getKey();
-            IDynamicStackHandler stacks = entry.getValue().getStacks();
+        for (ICurioStacksHandler stacksHandler : handler.getCurios().values()) {
+            IDynamicStackHandler stacks = stacksHandler.getStacks();
             for (int i = 0; i < stacks.getSlots(); i++) {
-                if (!handler.isSlotActive(slotId, i)) {
-                    continue;
-                }
                 ItemStack stack = stacks.getStackInSlot(i);
                 if (stack.isEmpty()) {
                     continue;
@@ -47,7 +42,7 @@ final class CuriosAmmoHandler {
     }
 
     static int consumeAmmo(Player player, int amount) {
-        Optional<ICuriosItemHandler> opt = CuriosApi.getCuriosInventory(player);
+        Optional<ICuriosItemHandler> opt = CuriosApi.getCuriosInventory(player).resolve();
         if (opt.isEmpty() || amount <= 0) {
             return 0;
         }
@@ -55,16 +50,12 @@ final class CuriosAmmoHandler {
         int remaining = amount;
 
         // 优先消耗饰品栏中的散装子弹，保持与原模组背包装填顺序一致。
-        for (var entry : handler.getCurios().entrySet()) {
+        for (ICurioStacksHandler stacksHandler : handler.getCurios().values()) {
             if (remaining <= 0) {
                 break;
             }
-            String slotId = entry.getKey();
-            IDynamicStackHandler stacks = entry.getValue().getStacks();
+            IDynamicStackHandler stacks = stacksHandler.getStacks();
             for (int i = 0; i < stacks.getSlots() && remaining > 0; i++) {
-                if (!handler.isSlotActive(slotId, i)) {
-                    continue;
-                }
                 ItemStack stack = stacks.getStackInSlot(i);
                 if (!stack.isEmpty() && stack.is(IronsArtificeTags.AMMO)) {
                     int take = Math.min(remaining, stack.getCount());
@@ -76,16 +67,12 @@ final class CuriosAmmoHandler {
         }
 
         // 其次从饰品栏中的弹药盒、弹药袋与发条弹药带中抽取子弹。
-        for (var entry : handler.getCurios().entrySet()) {
+        for (ICurioStacksHandler stacksHandler : handler.getCurios().values()) {
             if (remaining <= 0) {
                 break;
             }
-            String slotId = entry.getKey();
-            IDynamicStackHandler stacks = entry.getValue().getStacks();
+            IDynamicStackHandler stacks = stacksHandler.getStacks();
             for (int i = 0; i < stacks.getSlots() && remaining > 0; i++) {
-                if (!handler.isSlotActive(slotId, i)) {
-                    continue;
-                }
                 ItemStack stack = stacks.getStackInSlot(i);
                 if (!stack.isEmpty() && stack.getItem() instanceof BulletContainerItem) {
                     int drained = BulletContainerItem.drain(stack, remaining);
@@ -101,30 +88,25 @@ final class CuriosAmmoHandler {
     }
 
     static int storeInPouches(Player player, ItemStack incoming) {
-        Optional<ICuriosItemHandler> opt = CuriosApi.getCuriosInventory(player);
+        Optional<ICuriosItemHandler> opt = CuriosApi.getCuriosInventory(player).resolve();
         if (opt.isEmpty() || incoming.isEmpty() || !BulletContainerContents.accepts(incoming)) {
             return 0;
         }
         ICuriosItemHandler handler = opt.get();
         int storedTotal = 0;
-        for (var entry : handler.getCurios().entrySet()) {
+        for (ICurioStacksHandler stacksHandler : handler.getCurios().values()) {
             if (incoming.isEmpty()) {
                 break;
             }
-            String slotId = entry.getKey();
-            ICurioStacksHandler stacksHandler = entry.getValue();
             IDynamicStackHandler stacks = stacksHandler.getStacks();
             for (int i = 0; i < stacks.getSlots() && !incoming.isEmpty(); i++) {
-                if (!handler.isSlotActive(slotId, i)) {
-                    continue;
-                }
                 ItemStack stack = stacks.getStackInSlot(i);
                 if (!stack.isEmpty() && stack.getCount() == 1 && stack.getItem() instanceof BulletContainerItem) {
                     BulletContainerContents.Mutable mutable =
                             new BulletContainerContents.Mutable(BulletContainerItem.contents(stack));
                     int inserted = mutable.insert(incoming);
                     if (inserted > 0) {
-                        stack.set(DataComponentRegistry.BULLET_POUCH.get(), mutable.toImmutable());
+                        BulletContainerContents.set(stack, mutable.toImmutable());
                         stacks.setStackInSlot(i, stack);
                         storedTotal += inserted;
                     }
