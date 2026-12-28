@@ -1,10 +1,10 @@
-// 当前文件配置 1.21.1 NeoForge ModDevGradle 构建，集成 Iron's Arms 'n Artifice、HPSlib 以及可选软集成 Curios/JEI/EMI。
+// 配置 26.1.2 NeoForge 构建、主模组与公共库依赖，以及可选的饰品栏和图鉴支持。
 plugins {
     id 'java-library'
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.143'
 }
 
 version = project.mod_version
@@ -18,10 +18,6 @@ repositories {
         url = 'https://maven.blamejared.com'
     }
     maven {
-        name = 'TerraformersMC'
-        url = 'https://maven.terraformersmc.com/releases'
-    }
-    maven {
         name = 'Redspace'
         url = 'https://code.redspace.io/releases'
     }
@@ -33,7 +29,7 @@ repositories {
         name = 'GeckoLib'
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
         content {
-            includeGroup 'software.bernie.geckolib'
+            includeGroup 'com.geckolib'
         }
     }
     maven {
@@ -48,7 +44,7 @@ base {
     archivesName = "${project.mod_id}-${project.minecraft_version}-neoforge"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
@@ -87,8 +83,13 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        data {
-            data()
+        clientData {
+            clientData()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        serverData {
+            serverData()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
     }
@@ -103,13 +104,15 @@ neoForge {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
-    // 公共前置库 HPSlib，提供 JEI/EMI 跨版本兼容层、滚动控件与自适应布局。
+    implementation "net.neoforged:neoforge:${project.neo_version}"
+
+    // 公共前置库提供图鉴兼容层、滚动控件与自适应布局。
     implementation "org.hp.hpslib:hpslib:${hpslib_version}"
 
     // 目标主模组 Iron's Arms 'n Artifice 及其官方必需前置链。
     implementation "curse.maven:irons-arms-n-artifice-1650193:${irons_artifice_cf_file}"
     implementation "curse.maven:irons-lib-1492763:${irons_lib_cf_file}"
-    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 
     // 可选软集成：Curios（仅编译与开发运行期加载，不写入 neoforge.mods.toml）。
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -122,17 +125,11 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    // 可选软集成：EMI（仅编译公开 API，滚动转发 Mixin 由 HPSlib 统一提供）。
-    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
-    if (!project.hasProperty('qaExcludeEmi')) {
-        runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
-    }
-
     // 保留模板内置的辅助开发依赖；Just Enough Characters 为客户端专用模组，runServer 时自动排除。
     if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('server') }) {
-        runtimeOnly "curse.maven:just-enough-characters-250702:8117474"
+        runtimeOnly "curse.maven:just-enough-characters-250702:8413185"
     }
-    runtimeOnly "curse.maven:jade-324717:8591319"
+    runtimeOnly "curse.maven:jade-324717:8651070"
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -152,6 +149,7 @@ tasks.withType(ProcessResources).configureEach {
             mod_description             : project.mod_description
     ]
     inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
 
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
@@ -166,13 +164,13 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = layout.projectDirectory.dir('repo').asFile.toURI()
         }
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 21
+    options.release = 25
     options.encoding = 'UTF-8'
 }
 

@@ -9,7 +9,7 @@ import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.registry.IronsArtificeItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -70,11 +70,11 @@ public final class ArtificeGuideCache {
     private static Snapshot buildSnapshot() {
         List<FirearmGuideRecipe> firearms = new ArrayList<>();
 
-        List<ResourceLocation> itemIds = new ArrayList<>(BuiltInRegistries.ITEM.keySet());
-        itemIds.sort(Comparator.comparing(ResourceLocation::toString));
+        List<Identifier> itemIds = new ArrayList<>(BuiltInRegistries.ITEM.keySet());
+        itemIds.sort(Comparator.comparing(Identifier::toString));
 
-        for (ResourceLocation id : itemIds) {
-            Item item = BuiltInRegistries.ITEM.get(id);
+        for (Identifier id : itemIds) {
+            Item item = BuiltInRegistries.ITEM.getValue(id);
             if (item instanceof GunItem gunItem) {
                 firearms.add(buildFirearmRecipe(id, gunItem));
             }
@@ -83,7 +83,7 @@ public final class ArtificeGuideCache {
         return new Snapshot(List.copyOf(firearms));
     }
 
-    private static FirearmGuideRecipe buildFirearmRecipe(ResourceLocation id, GunItem gunItem) {
+    private static FirearmGuideRecipe buildFirearmRecipe(Identifier id, GunItem gunItem) {
         ItemStack stack = new ItemStack(gunItem);
         GunProfile profile = gunItem.getGun();
         ShotProfile shot = GunplayManager.compose(null, profile, stack);

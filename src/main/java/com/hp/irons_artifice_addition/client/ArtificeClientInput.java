@@ -8,14 +8,14 @@ import io.redspace.irons_artifice.item.FireDelayState;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.network.packets.ServerboundReloadGunPacket;
-import io.redspace.ironslib.kinetic_weapon.KineticWeapon;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 // 客户端输入协调器：负责自定义开火输入判定、空仓自动装填防抖与备用开镜/刺刀按键状态同步。
 public final class ArtificeClientInput {
@@ -165,7 +165,7 @@ public final class ArtificeClientInput {
                 totalReserveBullets,
                 curiosReserveBullets
         );
-        PacketDistributor.sendToServer(ServerboundReloadGunPacket.INSTANCE);
+        ClientPacketDistributor.sendToServer(ServerboundReloadGunPacket.INSTANCE);
     }
 
     // 处理自定义开火键短按（单刻内按下并松开导致 isDown 漏检）时的空仓自动装填。
@@ -203,7 +203,7 @@ public final class ArtificeClientInput {
         ItemStack mainHand = player.getMainHandItem();
         return mainHand.getItem() instanceof GunItem
                 && !GunItem.isReloading(mainHand)
-                && (GunItem.hasGunSpyglass(mainHand) || KineticWeapon.has(mainHand))
+                && (GunItem.hasGunSpyglass(mainHand) || mainHand.has(DataComponents.KINETIC_WEAPON))
                 && AdditionKeybinds.SECONDARY_ACTION.isDown();
     }
 
@@ -218,7 +218,7 @@ public final class ArtificeClientInput {
         ItemStack mainHand = player.getMainHandItem();
         boolean hasSecondaryCapability = mainHand.getItem() instanceof GunItem
                 && !GunItem.isReloading(mainHand)
-                && (GunItem.hasGunSpyglass(mainHand) || KineticWeapon.has(mainHand));
+                && (GunItem.hasGunSpyglass(mainHand) || mainHand.has(DataComponents.KINETIC_WEAPON));
         boolean wantActive = canInteract && hasSecondaryCapability && AdditionKeybinds.SECONDARY_ACTION.isDown();
 
         if (wantActive && !secondaryActionHeld) {
@@ -232,7 +232,7 @@ public final class ArtificeClientInput {
                         player.isUsingItem()
                 );
                 if (mc.getConnection() != null && mc.getConnection().hasChannel(ServerboundSecondaryActionPacket.TYPE)) {
-                    PacketDistributor.sendToServer(new ServerboundSecondaryActionPacket(true));
+                    ClientPacketDistributor.sendToServer(new ServerboundSecondaryActionPacket(true));
                 }
             }
         } else if (wantActive && secondaryActionHeld && !player.isUsingItem()) {
@@ -245,7 +245,7 @@ public final class ArtificeClientInput {
             }
             IronsArtificeAddition.LOGGER.debug("[SecondaryAction] Released on client");
             if (mc.getConnection() != null && mc.getConnection().hasChannel(ServerboundSecondaryActionPacket.TYPE)) {
-                PacketDistributor.sendToServer(new ServerboundSecondaryActionPacket(false));
+                ClientPacketDistributor.sendToServer(new ServerboundSecondaryActionPacket(false));
             }
         }
     }

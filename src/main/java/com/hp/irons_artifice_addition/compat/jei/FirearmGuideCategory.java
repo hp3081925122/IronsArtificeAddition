@@ -3,7 +3,6 @@ package com.hp.irons_artifice_addition.compat.jei;
 import com.hp.irons_artifice_addition.IronsArtificeAddition;
 import com.hp.irons_artifice_addition.guide.data.FirearmGuideRecipe;
 import com.hp.irons_artifice_addition.guide.render.FirearmGuideRenderer;
-import com.mojang.blaze3d.systems.RenderSystem;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -11,9 +10,9 @@ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.hp.hpslib.jei.compat.AbstractJeiCategory;
 import org.hp.hpslib.jei.compat.JeiRecipeKey;
@@ -49,7 +48,7 @@ public final class FirearmGuideCategory extends AbstractJeiCategory<FirearmGuide
     }
 
     @Override
-    protected ResourceLocation getRecipeId(FirearmGuideRecipe recipe) {
+    protected Identifier getRecipeId(FirearmGuideRecipe recipe) {
         return IronsArtificeAddition.id("firearms/" + recipe.itemId().getNamespace() + "/" + recipe.itemId().getPath());
     }
 
@@ -68,7 +67,7 @@ public final class FirearmGuideCategory extends AbstractJeiCategory<FirearmGuide
     }
 
     @Override
-    public void draw(FirearmGuideRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+    public void draw(FirearmGuideRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
         FirearmGuideRenderer.drawHeader(recipe, guiGraphics);
     }
 
@@ -79,11 +78,8 @@ public final class FirearmGuideCategory extends AbstractJeiCategory<FirearmGuide
         ScrollableSlotPanelWidget.builder(FirearmGuideRenderer.CONTENT_X, FirearmGuideRenderer.CONTENT_Y, FirearmGuideRenderer.CONTENT_WIDTH, viewportHeight)
                 .contentHeight(metrics.contentHeight())
                 .slots(List.of(), List.of())
-                .contentDrawer((guiGraphics, visibleTop, visibleBottom) -> {
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                    FirearmGuideRenderer.drawScrollableContent(recipe, metrics, guiGraphics);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                })
+                .contentDrawer((guiGraphics, visibleTop, visibleBottom) ->
+                        FirearmGuideRenderer.drawScrollableContent(recipe, metrics, guiGraphics))
                 .build()
                 .register(builder, List.of());
     }

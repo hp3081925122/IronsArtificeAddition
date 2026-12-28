@@ -1,5 +1,28 @@
 {
   "itemGroup.irons_artifice_addition": "Iron's Artifice Addition",
+  "key.category.irons_artifice_addition.main": "Iron's Artifice Addition",
+
+  "irons_artifice_addition.configuration.controls": "Controls",
+  "irons_artifice_addition.configuration.audio_and_feedback": "Audio and feedback",
+  "irons_artifice_addition.configuration.curios": "Curios",
+  "irons_artifice_addition.configuration.fireInputMode": "Fire input mode",
+  "irons_artifice_addition.configuration.fireInputMode.tooltip": "Fire input mode: VANILLA_LEFT_CLICK = default left-click fire (automatically uses the custom Fire Firearm keybind whenever it is bound in Controls, releasing left-click and blocking right-click interaction if bound to Right Click); RIGHT_CLICK = force right-click fire; CUSTOM_KEYBIND = only use the custom Fire Firearm keybind.",
+  "irons_artifice_addition.configuration.autoReloadOnEmpty": "Auto-reload on empty",
+  "irons_artifice_addition.configuration.autoReloadOnEmpty.tooltip": "Automatically start reloading when attempting to fire with an empty magazine (requires reserve ammo or Creative mode).",
+  "irons_artifice_addition.configuration.scopeSensitivityMultiplier": "Scope sensitivity multiplier",
+  "irons_artifice_addition.configuration.scopeSensitivityMultiplier.tooltip": "Mouse sensitivity multiplier while aiming through a gun scope (1.0 = vanilla default, higher = faster turning).",
+  "irons_artifice_addition.configuration.muteFullMagReloadSound": "Mute full magazine sound",
+  "irons_artifice_addition.configuration.muteFullMagReloadSound.tooltip": "Mute the feedback beep (didgeridoo note block) played when pressing reload on a full magazine.",
+  "irons_artifice_addition.configuration.muteEnchantedBulletSound": "Mute enchanted bullet sound",
+  "irons_artifice_addition.configuration.muteEnchantedBulletSound.tooltip": "Mute the proc chime played by the Enchanted Bullet modifier when ammo is refunded.",
+  "irons_artifice_addition.configuration.muteNoAmmoSound": "Mute no ammo sound",
+  "irons_artifice_addition.configuration.muteNoAmmoSound.tooltip": "Mute the dispenser click feedback sound played when attempting to reload with no reserve ammo.",
+  "irons_artifice_addition.configuration.hideEnchantedRefundMessage": "Hide ammo refund message",
+  "irons_artifice_addition.configuration.hideEnchantedRefundMessage.tooltip": "Hide the action-bar message shown when the Enchanted Bullet modifier refunds ammo.",
+  "irons_artifice_addition.configuration.curiosAmmoEnabled": "Use equipped ammunition",
+  "irons_artifice_addition.configuration.curiosAmmoEnabled.tooltip": "Allow gun reloading and the reserve ammo HUD to read and consume bullets and bullet containers from Curios slots.",
+  "irons_artifice_addition.configuration.curiosAutoPickupEnabled": "Auto-store picked-up ammunition",
+  "irons_artifice_addition.configuration.curiosAutoPickupEnabled.tooltip": "Allow picked-up bullets to automatically fill bullet containers equipped in Curios slots.",
 
   "item.irons_artifice_addition.ammo_pouch": "Artificer's Ammo Pouch",
   "item.irons_artifice_addition.clockwork_bandolier": "Clockwork Bandolier",
@@ -15,7 +38,6 @@
   "tag.item.irons_artifice.guns": "Firearms",
 
   "jei.irons_artifice_addition.category.firearms": "Firearm Arsenal",
-  "emi.category.irons_artifice_addition.firearms": "Firearm Arsenal",
 
   "jei.irons_artifice_addition.firearm.mode.semi": "Semi-Automatic",
   "jei.irons_artifice_addition.firearm.mode.auto": "Full-Automatic",

@@ -2,7 +2,6 @@ package com.hp.irons_artifice_addition.registry;
 
 import com.hp.irons_artifice_addition.IronsArtificeAddition;
 import io.redspace.irons_artifice.item.BulletContainerItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;

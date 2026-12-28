@@ -1,14 +1,14 @@
 package com.hp.irons_artifice_addition.guide.data;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-// 枪械基础性能速查数据模型，由 JEI 与 EMI 共用。
+// 枪械图鉴的基础性能与查询数据。
 public record FirearmGuideRecipe(
-        ResourceLocation itemId,
+        Identifier itemId,
         ItemStack gunStack,
         Component displayName,
         Component fireModeName,

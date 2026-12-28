@@ -1,5 +1,28 @@
 {
   "itemGroup.irons_artifice_addition": "Iron的武备与巧械：拓展",
+  "key.category.irons_artifice_addition.main": "Iron的武备与巧械：拓展",
+
+  "irons_artifice_addition.configuration.controls": "操作",
+  "irons_artifice_addition.configuration.audio_and_feedback": "音效与提示",
+  "irons_artifice_addition.configuration.curios": "饰品栏",
+  "irons_artifice_addition.configuration.fireInputMode": "开火输入模式",
+  "irons_artifice_addition.configuration.fireInputMode.tooltip": "枪械开火输入模式：VANILLA_LEFT_CLICK=默认左键开火（若在游戏按键设置中为“枪械开火（自定义）”绑定了按键则自动优先使用该按键，绑为右键时自动放行左键并拦截右键交互）；RIGHT_CLICK=强制右键开火；CUSTOM_KEYBIND=仅使用独立“枪械开火（自定义）”按键。",
+  "irons_artifice_addition.configuration.autoReloadOnEmpty": "空仓自动装填",
+  "irons_artifice_addition.configuration.autoReloadOnEmpty.tooltip": "弹匣为空时点击开火键是否自动触发装填（有备弹或处于创造模式时生效，无需单独按 R 键）。",
+  "irons_artifice_addition.configuration.scopeSensitivityMultiplier": "开镜灵敏度倍率",
+  "irons_artifice_addition.configuration.scopeSensitivityMultiplier.tooltip": "使用瞄准镜开镜时的鼠标灵敏度倍率（1.0 为原版默认，越大转向越快）。",
+  "irons_artifice_addition.configuration.muteFullMagReloadSound": "静音满弹匣提示音",
+  "irons_artifice_addition.configuration.muteFullMagReloadSound.tooltip": "静音弹匣已满时按装填键播放的提示音（迪吉里杜管音符盒提示声）。",
+  "irons_artifice_addition.configuration.muteEnchantedBulletSound": "静音附魔子弹提示音",
+  "irons_artifice_addition.configuration.muteEnchantedBulletSound.tooltip": "静音附魔子弹改装件触发不消耗弹药时的提示音效。",
+  "irons_artifice_addition.configuration.muteNoAmmoSound": "静音备弹不足提示音",
+  "irons_artifice_addition.configuration.muteNoAmmoSound.tooltip": "静音备弹不足尝试装填时播放的发射器卡壳提示音。",
+  "irons_artifice_addition.configuration.hideEnchantedRefundMessage": "隐藏省弹提示",
+  "irons_artifice_addition.configuration.hideEnchantedRefundMessage.tooltip": "隐藏附魔子弹改装件触发省弹时在快捷栏上方显示的“已返还子弹”提示。",
+  "irons_artifice_addition.configuration.curiosAmmoEnabled": "使用饰品栏弹药",
+  "irons_artifice_addition.configuration.curiosAmmoEnabled.tooltip": "是否允许枪械装填与备弹 HUD 直接读取并消耗 Curios 饰品栏中的子弹与弹药盒/弹药袋。",
+  "irons_artifice_addition.configuration.curiosAutoPickupEnabled": "自动收纳拾取的弹药",
+  "irons_artifice_addition.configuration.curiosAutoPickupEnabled.tooltip": "是否允许拾取地上的子弹时自动收纳进装备在 Curios 饰品栏中的弹药盒/弹药袋。",
 
   "item.irons_artifice_addition.ammo_pouch": "巧械弹药袋",
   "item.irons_artifice_addition.clockwork_bandolier": "发条弹药带",
@@ -15,7 +38,6 @@
   "tag.item.irons_artifice.guns": "枪械",
 
   "jei.irons_artifice_addition.category.firearms": "枪械图鉴",
-  "emi.category.irons_artifice_addition.firearms": "枪械图鉴",
 
   "jei.irons_artifice_addition.firearm.mode.semi": "半自动",
   "jei.irons_artifice_addition.firearm.mode.auto": "全自动",

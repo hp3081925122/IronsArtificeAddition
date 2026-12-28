@@ -8,7 +8,7 @@ import com.hp.irons_artifice_addition.network.AdditionNetwork;
 import com.hp.irons_artifice_addition.registry.AdditionCreativeTabs;
 import com.hp.irons_artifice_addition.registry.AdditionItems;
 import com.mojang.logging.LogUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -33,13 +33,13 @@ public final class IronsArtificeAddition {
 
         modEventBus.addListener(AdditionNetwork::registerPayloads);
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modEventBus.addListener(AdditionKeybinds::registerKeyMappings);
             AdditionClientEvents.register(NeoForge.EVENT_BUS);
         }
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }

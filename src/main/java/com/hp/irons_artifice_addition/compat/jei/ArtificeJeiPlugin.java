@@ -10,7 +10,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.hp.hpslib.jei.runtime.IndexedLookupPlugin;
 import org.hp.hpslib.jei.runtime.RuntimeRecipeSync;
@@ -18,7 +18,7 @@ import org.hp.hpslib.jei.runtime.RuntimeRecipeSync;
 // JEI 插件入口：注册枪械图鉴分类，并通过 HPSlib 托管倒排查询与热同步。
 @JeiPlugin
 public final class ArtificeJeiPlugin implements IModPlugin {
-    private static final ResourceLocation UID = IronsArtificeAddition.id("jei_plugin");
+    private static final Identifier UID = IronsArtificeAddition.id("jei_plugin");
 
     private static final RuntimeRecipeSync<FirearmGuideRecipe> FIREARM_SYNC =
             new RuntimeRecipeSync<>(FirearmGuideCategory.RECIPE_KEY);
@@ -27,7 +27,7 @@ public final class ArtificeJeiPlugin implements IModPlugin {
             new IndexedLookupPlugin<>(ArtificeGuideCache::getFirearmRecipes, FirearmGuideRecipe::lookupIngredients);
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
         return UID;
     }
 

@@ -8,7 +8,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
@@ -18,18 +18,18 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 
 // 客户端事件处理器：负责右键开火拦截、备用瞄准/刺刀按键同步、开镜灵敏度调节、提示音静音及 JEI 数据热刷新。
 public final class AdditionClientEvents {
-    private static final ResourceLocation ENCHANTED_BULLET_SOUND =
-            ResourceLocation.fromNamespaceAndPath("irons_artifice", "modifier.enchanted_bullet.proc");
-    private static final ResourceLocation NOTE_BLOCK_DIDGERIDOO_SOUND =
-            ResourceLocation.withDefaultNamespace("block.note_block.didgeridoo");
-    private static final ResourceLocation DISPENSER_FAIL_SOUND =
-            ResourceLocation.withDefaultNamespace("block.dispenser.fail");
+    private static final Identifier ENCHANTED_BULLET_SOUND =
+            Identifier.fromNamespaceAndPath("irons_artifice", "modifier.enchanted_bullet.proc");
+    private static final Identifier NOTE_BLOCK_DIDGERIDOO_SOUND =
+            Identifier.withDefaultNamespace("block.note_block.didgeridoo");
+    private static final Identifier DISPENSER_FAIL_SOUND =
+            Identifier.withDefaultNamespace("block.dispenser.fail");
     private static final String REFUNDED_AMMO_KEY = "irons_artifice.tooltip.refunded_ammo";
 
     private AdditionClientEvents() {
@@ -42,7 +42,7 @@ public final class AdditionClientEvents {
         forgeBus.addListener(AdditionClientEvents::onPlaySound);
         forgeBus.addListener(AdditionClientEvents::onSystemChat);
         forgeBus.addListener(AdditionClientEvents::onLoggingOut);
-        forgeBus.addListener(AdditionClientEvents::onRecipesUpdated);
+        forgeBus.addListener(AdditionClientEvents::onRecipesReceived);
         forgeBus.addListener(AdditionClientEvents::onTagsUpdated);
     }
 
@@ -89,7 +89,7 @@ public final class AdditionClientEvents {
         if (sound == null) {
             return;
         }
-        ResourceLocation location = sound.getLocation();
+        Identifier location = sound.getIdentifier();
 
         if (ClientConfig.MUTE_ENCHANTED_BULLET_SOUND.get() && ENCHANTED_BULLET_SOUND.equals(location)) {
             event.setSound(null);
@@ -143,13 +143,11 @@ public final class AdditionClientEvents {
         ArtificeJeiCompat.invalidateData();
     }
 
-    private static void onRecipesUpdated(RecipesUpdatedEvent event) {
+    private static void onRecipesReceived(RecipesReceivedEvent event) {
         ArtificeJeiCompat.refreshRuntime();
     }
 
-    private static void onTagsUpdated(TagsUpdatedEvent event) {
-        if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.CLIENT_PACKET_RECEIVED) {
-            ArtificeJeiCompat.refreshRuntime();
-        }
+    private static void onTagsUpdated(TagsUpdatedEvent.ClientPacketReceived event) {
+        ArtificeJeiCompat.refreshRuntime();
     }
 }

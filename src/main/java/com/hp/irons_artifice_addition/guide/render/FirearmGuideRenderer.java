@@ -3,13 +3,13 @@ package com.hp.irons_artifice_addition.guide.render;
 import com.hp.irons_artifice_addition.guide.data.FirearmGuideRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import org.hp.hpslib.render.HpslibUiTheme;
 import org.hp.hpslib.render.PanelRenderer;
 import org.hp.hpslib.render.TextWrapUtil;
 
-// 枪械基础性能页面的共享排版与绘制器，供 JEI 与 EMI 共用。
+// 负责枪械图鉴的固定标题与可滚动性能面板的排版和绘制。
 public final class FirearmGuideRenderer {
     public static final int WIDTH = 196;
     public static final int PREFERRED_HEIGHT = 166;
@@ -40,7 +40,7 @@ public final class FirearmGuideRenderer {
     private FirearmGuideRenderer() {
     }
 
-    public static void drawHeader(FirearmGuideRecipe recipe, GuiGraphics guiGraphics) {
+    public static void drawHeader(FirearmGuideRecipe recipe, GuiGraphicsExtractor guiGraphics) {
         Font font = Minecraft.getInstance().font;
         HpslibUiTheme.PanelTheme theme = HpslibUiTheme.current();
         int titleColor = theme.resolveHeaderTextColor(0xFF1F1F1F);
@@ -82,18 +82,18 @@ public final class FirearmGuideRenderer {
         return new LayoutMetrics(cursorY + 4);
     }
 
-    public static void drawScrollableContent(FirearmGuideRecipe recipe, LayoutMetrics metrics, GuiGraphics guiGraphics) {
+    public static void drawScrollableContent(FirearmGuideRecipe recipe, LayoutMetrics metrics, GuiGraphicsExtractor guiGraphics) {
         Font font = Minecraft.getInstance().font;
         HpslibUiTheme.PanelTheme theme = HpslibUiTheme.current();
         int headerColor = theme.resolveHeaderTextColor(0xFF1F1F1F);
         int bodyColor = theme.resolveSectionTextColor(0xFF3A3A3A);
 
         int cursorY = 6;
-        guiGraphics.drawString(font, Component.translatable("jei.irons_artifice_addition.firearm.stats_header"), PAD_X, cursorY, headerColor, false);
+        guiGraphics.text(font, Component.translatable("jei.irons_artifice_addition.firearm.stats_header"), PAD_X, cursorY, headerColor, false);
         cursorY += 12;
 
         for (Component stat : recipe.statLines()) {
-            guiGraphics.drawString(font, "•", PAD_X, cursorY, bodyColor, false);
+            guiGraphics.text(font, "•", PAD_X, cursorY, bodyColor, false);
             int lines = TextWrapUtil.drawWrapped(guiGraphics, font, stat, PAD_X + BULLET_INDENT, cursorY, BULLET_TEXT_WIDTH, LINE_HEIGHT, bodyColor, Integer.MAX_VALUE);
             cursorY += lines * LINE_HEIGHT + 2;
         }

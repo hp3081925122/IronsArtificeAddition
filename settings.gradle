@@ -13,7 +13,7 @@ plugins {
 rootProject.name = 'irons-artifice-addition'
 
 // 开发环境通过 Composite Build 直接链接本地 HPSlib 工程。
-def hpslibDir = file(providers.gradleProperty('hpslibDir').orElse('E:/模组/HPSlib/1211-neoforge-HPSlib').get())
+def hpslibDir = file(providers.gradleProperty('hpslibDir').orElse('E:/模组/HPSlib/2612-neoforge-HPSlib').get())
 if (hpslibDir.isDirectory()) {
     includeBuild(hpslibDir) {
         dependencySubstitution {
