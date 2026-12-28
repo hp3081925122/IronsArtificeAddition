@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "irons_artifice:bullet_box",
+    "irons_artifice_addition:ammo_pouch",
+    "irons_artifice_addition:clockwork_bandolier"
+  ]
+}

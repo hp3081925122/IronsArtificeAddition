@@ -1,0 +1,33 @@
+{
+  "itemGroup.irons_artifice_addition": "Iron的武备与巧械：拓展",
+
+  "item.irons_artifice_addition.ammo_pouch": "巧械弹药袋",
+  "item.irons_artifice_addition.clockwork_bandolier": "发条弹药带",
+
+  "key.irons_artifice_addition.fire_gun": "枪械开火（自定义）",
+  "key.irons_artifice_addition.secondary_action": "备用开镜 / 刺刀冲锋",
+
+  "curios.identifier.ammo": "弹药",
+  "curios.modifiers.ammo": "装备于弹药槽位时：",
+  "tag.item.curios.ammo": "弹药饰品",
+  "tag.item.curios.belt": "腰带饰品",
+  "tag.item.irons_artifice.ammo": "枪械弹药",
+  "tag.item.irons_artifice.guns": "枪械",
+
+  "jei.irons_artifice_addition.category.firearms": "枪械图鉴",
+  "emi.category.irons_artifice_addition.firearms": "枪械图鉴",
+
+  "jei.irons_artifice_addition.firearm.mode.semi": "半自动",
+  "jei.irons_artifice_addition.firearm.mode.auto": "全自动",
+  "jei.irons_artifice_addition.firearm.mode_line": "射击模式：%s",
+  "jei.irons_artifice_addition.firearm.header_summary": "弹匣 %s 发｜%s 改装槽",
+  "jei.irons_artifice_addition.firearm.stats_header": "基础性能",
+  "jei.irons_artifice_addition.firearm.stat.damage": "基础伤害：%s",
+  "jei.irons_artifice_addition.firearm.stat.damage_pellets": "单丸伤害：%s × %s（总计 %s）",
+  "jei.irons_artifice_addition.firearm.stat.magazine": "弹匣容量：%s 发",
+  "jei.irons_artifice_addition.firearm.stat.fire_rate": "基础射速：%s 发/秒",
+  "jei.irons_artifice_addition.firearm.stat.reload": "装填耗时：%s 秒",
+  "jei.irons_artifice_addition.firearm.stat.speed": "子弹初速：%s%%",
+  "jei.irons_artifice_addition.firearm.stat.spread": "基础散射：%s",
+  "jei.irons_artifice_addition.firearm.stat.slots": "改装槽位：%s 个"
+}

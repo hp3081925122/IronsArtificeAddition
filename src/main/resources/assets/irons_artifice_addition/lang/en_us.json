@@ -1,0 +1,33 @@
+{
+  "itemGroup.irons_artifice_addition": "Iron's Artifice Addition",
+
+  "item.irons_artifice_addition.ammo_pouch": "Artificer's Ammo Pouch",
+  "item.irons_artifice_addition.clockwork_bandolier": "Clockwork Bandolier",
+
+  "key.irons_artifice_addition.fire_gun": "Fire Firearm (Custom)",
+  "key.irons_artifice_addition.secondary_action": "Scope / Bayonet Charge (Alternate)",
+
+  "curios.identifier.ammo": "Ammo",
+  "curios.modifiers.ammo": "When equipped in Ammo slot:",
+  "tag.item.curios.ammo": "Ammo Curios",
+  "tag.item.curios.belt": "Belt Curios",
+  "tag.item.irons_artifice.ammo": "Firearm Ammunition",
+  "tag.item.irons_artifice.guns": "Firearms",
+
+  "jei.irons_artifice_addition.category.firearms": "Firearm Arsenal",
+  "emi.category.irons_artifice_addition.firearms": "Firearm Arsenal",
+
+  "jei.irons_artifice_addition.firearm.mode.semi": "Semi-Automatic",
+  "jei.irons_artifice_addition.firearm.mode.auto": "Full-Automatic",
+  "jei.irons_artifice_addition.firearm.mode_line": "Fire Mode: %s",
+  "jei.irons_artifice_addition.firearm.header_summary": "Mag %s | %s Slots",
+  "jei.irons_artifice_addition.firearm.stats_header": "Base Statistics",
+  "jei.irons_artifice_addition.firearm.stat.damage": "Damage: %s",
+  "jei.irons_artifice_addition.firearm.stat.damage_pellets": "Damage: %s × %s (%s total)",
+  "jei.irons_artifice_addition.firearm.stat.magazine": "Magazine Capacity: %s",
+  "jei.irons_artifice_addition.firearm.stat.fire_rate": "Fire Rate: %s shots/s",
+  "jei.irons_artifice_addition.firearm.stat.reload": "Reload Time: %ss",
+  "jei.irons_artifice_addition.firearm.stat.speed": "Muzzle Velocity: %s%%",
+  "jei.irons_artifice_addition.firearm.stat.spread": "Base Spread: %s",
+  "jei.irons_artifice_addition.firearm.stat.slots": "Modifier Slots: %s"
+}

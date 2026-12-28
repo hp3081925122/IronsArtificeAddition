@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.hp.irons_artifice_addition.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BulletContainerItemMixin",
+    "GunplayManagerMixin"
+  ],
+  "client": [
+    "InputHandlerMixin",
+    "MinecraftSecondaryActionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

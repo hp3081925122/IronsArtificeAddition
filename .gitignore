@@ -1,0 +1,16 @@
+.gradle/
+build/
+run/
+runs/
+mctest/
+out/
+bin/
+.idea/
+.vscode/
+.eclipse/
+*.iml
+*.ipr
+*.iws
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar

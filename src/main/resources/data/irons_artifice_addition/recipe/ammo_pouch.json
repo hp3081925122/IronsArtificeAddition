@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "B": {
+      "item": "irons_artifice:bullet_box"
+    },
+    "S": {
+      "item": "irons_artifice:simple_mechanical_components"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "SBS",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice_addition:ammo_pouch"
+  }
+}
