@@ -173,10 +173,11 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 
-// 注解处理器需要看到所有注入点，关闭增量编译以确保 MixinGradle 生成完整 refmap。
+// 注解处理器需要看到所有注入点，关闭增量编译与构建缓存以确保 MixinGradle 每次都生成完整 refmap。
 def refmapName = "${project.mod_id}.refmap.json"
 tasks.named('compileJava', JavaCompile).configure {
     options.incremental = false
+    outputs.cacheIf { false }
 }
 
 tasks.named('jar', Jar).configure {
